@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header avec titre -->
+    <header class="header">
+        <a href="index.html"><h1>Emissions CO2 EV's vs Thermiques</h1></a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="production.html" class="nav-card active">🔧 Production</a>
+        <a href="usage.html" class="nav-card">🚗 Usage</a>
+        <a href="fin-de-vie.html" class="nav-card">🍃 Fin de vie</a>
+        <a href="global.html" class="nav-card">🌍 Global</a>
+    </nav>
+
+    <!-- Container principal -->
+    <div class="container">
+        <div class="charts-grid">
+            <div class="chart-container">
+                <canvas id="chart1"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="chart2"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="chart3"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="chart4"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="manufacturingData.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        Chart.defaults.font.size = 13;
+
+        // Graphique 1: Émissions totales de fabrication
+        const ctx1 = document.getElementById('chart1').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Véhicule Thermique', 'Véhicule Électrique (50kWh)', 'Véhicule Électrique (80kWh)'],
+                datasets: [{
+                    label: 'Émissions de CO₂ (tonnes)',
+                    data: [6.5, 10.2, 13.3],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(75, 192, 192, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Émissions totales de fabrication',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + ' tonnes CO₂eq';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tonnes de CO₂ équivalent',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique 2: Émissions par composant - VE vs Thermique
+        const ctx2 = document.getElementById('chart2').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['Moteur/Batterie', 'Châssis', 'Transmission/Électronique', 'Carrosserie'],
+                datasets: [
+                    {
+                        label: 'Véhicule Thermique',
+                        data: [1.8, 3.2, 0.8, 0.5, 0.2],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Véhicule Électrique (80kWh)',
+                        data: [5.9, 3.5, 1.2, 1.5, 1.2],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Émissions par composant (VE vs Thermique)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' tonnes CO₂eq';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tonnes de CO₂ équivalent',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique 3: Énergie nécessaire à la fabrication (VE vs Thermique)
+        const ctx3 = document.getElementById('chart3').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['Énergie Totale (MWh)', 'Dont électricité (MWh)', 'Dont combustibles fossiles (MWh)'],
+                datasets: [
+                    {
+                        label: 'Véhicule Thermique',
+                        data: [14, 4, 10],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Véhicule Électrique (80kWh)',
+                        data: [26, 15, 11],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Énergie nécessaire à la fabrication (VE vs Thermique)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' MWh';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'MégaWatt-heures (MWh)',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique 4: Consommation de matières premières (VE vs Thermique)
+        const ctx4 = document.getElementById('chart4').getContext('2d');
+        new Chart(ctx4, {
+            type: 'bar',
+            data: {
+                labels: ['Acier', 'Aluminium', 'Plastique', 'Cuivre', 'Lithium', 'Nickel', 'Cobalt', 'Graphite'],
+                datasets: [
+                    {
+                        label: 'Véhicule Thermique (kg)',
+                        data: [950, 180, 120, 25, 0, 0, 0, 0],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Véhicule Électrique (kg)',
+                        data: [820, 220, 115, 85, 8.5, 48, 5.5, 72],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Consommation de matières premières (VE vs Thermique)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' kg';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Kilogrammes de matière première',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

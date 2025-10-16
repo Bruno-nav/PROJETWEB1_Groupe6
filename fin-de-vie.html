@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin de vie - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header avec titre -->
+    <header class="header">
+        <a href="index.html"><h1>Emissions CO2 EV's vs Thermiques</h1></a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="production.html" class="nav-card">🔧 Production</a>
+        <a href="usage.html" class="nav-card">🚗 Usage</a>
+        <a href="fin-de-vie.html" class="nav-card active">🍃 Fin de vie</a>
+        <a href="global.html" class="nav-card">🌍 Global</a>
+    </nav>
+
+    <!-- Container principal -->
+    <div class="container">
+        <div class="charts-grid">
+            
+            <div class="chart-container">
+                <h3>Graphique 2 : Réduction des Émissions CO2 par le Recyclage (%)</h3>
+                <canvas id="chart2"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+
+        // Graphique 2: Réduction CO2
+        const ctx2 = document.getElementById('chart2').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    'Réduction VE (recyclage)',
+                    'Émissions non compensées VE', 
+                    'Réduction VT (recyclage)',
+                    'Émissions non compensées VT'
+                ],
+                datasets: [{
+                    data: [8.3, 91.7, 12, 88],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.8)',
+                        'rgba(16, 185, 129, 0.3)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(239, 68, 68, 0.3)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

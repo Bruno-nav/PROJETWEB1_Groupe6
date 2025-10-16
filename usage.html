@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usage - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header avec titre -->
+    <header class="header">
+        <a href="index.html"><h1>Emissions CO2 EV's vs Thermiques</h1></a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="production.html" class="nav-card">🔧 Production</a>
+        <a href="usage.html" class="nav-card active">🚗 Usage</a>
+        <a href="fin-de-vie.html" class="nav-card">🍃 Fin de vie</a>
+        <a href="global.html" class="nav-card">🌍 Global</a>
+    </nav>
+
+    <!-- Container principal -->
+    <div class="container">
+        <div class="charts-grid">
+            <div class="chart-container">
+                <canvas id="chart1"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="usageData.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        Chart.defaults.font.size = 13;
+
+        // Graphique 1: Émissions par km selon le mix énergétique
+        const ctx1 = document.getElementById('chart1').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: ['Charbon (Pologne)', 'Mix UE', 'Mix France', 'Renouvelable 100%'],
+                datasets: [
+                    {
+                        label: 'Véhicule Essence',
+                        data: [210, 210, 210, 210],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Véhicule Électrique',
+                        data: [184, 56, 12, 4],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Émissions par km selon le mix énergétique',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' g CO₂eq/km';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Grammes de CO₂eq par kilomètre',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+
+    </script>
+</body>
+</html>

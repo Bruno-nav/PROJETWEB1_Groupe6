@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header avec titre -->
+    <header class="header">
+        <a href="index.html"><h1>Emissions CO2 EV's vs Thermiques</h1></a>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="production.html" class="nav-card">🔧 Production</a>
+        <a href="usage.html" class="nav-card">🚗 Usage</a>
+        <a href="fin-de-vie.html" class="nav-card">🍃 Fin de vie</a>
+        <a href="global.html" class="nav-card active">🌍 Global</a>
+    </nav>
+
+    <!-- Container principal -->
+    <div class="container">
+        <div class="charts-grid">
+            <div class="chart-container">
+                <canvas id="chart1"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart2"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        Chart.defaults.font.size = 13;
+
+        // Graphique 1: Émissions cumulées sur la durée de vie
+        const ctx1 = document.getElementById('chart1').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['0', '25k', '50k', '75k', '100k', '125k', '150k', '175k', '200k', '225k', '250k'],
+                datasets: [
+                    {
+                        label: 'Essence (210 g/km)',
+                        data: [6.5, 11.8, 17.0, 22.3, 27.5, 32.8, 38.0, 43.3, 48.5, 53.8, 59.0],
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.1,
+                        fill: true
+                    },
+                    {
+                        label: 'VE Mix UE (56 g/km)',
+                        data: [13.3, 14.7, 16.1, 17.5, 18.9, 20.3, 21.7, 23.1, 24.5, 25.9, 27.3],
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.1,
+                        fill: true
+                    },
+                    {
+                        label: 'VE Mix France (12 g/km)',
+                        data: [13.3, 13.6, 13.9, 14.2, 14.5, 14.8, 15.1, 15.4, 15.7, 16.0, 16.3],
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.1,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Émissions cumulées sur la durée de vie (150k km)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + ' tonnes CO₂eq';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tonnes de CO₂ équivalent cumulées',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Kilométrage (en milliers)',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Graphique 2: Comparaison totale des émissions par type de véhicule
+        const ctx2 = document.getElementById('chart2').getContext('2d');
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: ['VE (mix UE)', 'VE (mix USA)', 'VE (mix Chine)', 'Hybride', 'VT Essence', 'VT Diesel'],
+                datasets: [{
+                    label: 'Émissions CO2 totales (tonnes)',
+                    data: [11.5, 15.2, 21.8, 28, 47, 51],
+                    backgroundColor: [
+                        'rgba(16, 185, 129, 0.7)',
+                        'rgba(16, 185, 129, 0.6)',
+                        'rgba(16, 185, 129, 0.5)',
+                        'rgba(59, 130, 246, 0.7)',
+                        'rgba(239, 68, 68, 0.7)',
+                        'rgba(220, 38, 38, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(16, 185, 129, 1)',
+                        'rgba(16, 185, 129, 1)',
+                        'rgba(16, 185, 129, 1)',
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(220, 38, 38, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Comparaison totale des émissions par type de véhicule (150k km)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        }
+                    },
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + ' tonnes CO₂eq';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Tonnes de CO₂ équivalent',
+                            font: {
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
